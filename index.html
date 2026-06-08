@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔒 PORTAL DE ACCESO RESTRINGIDO 🔒</title>
+    <style>
+        :root {
+            --bg: #121214;
+            --surface: #1a1a1e;
+            --primary: #bb86fc;
+            --accent: #03dac6;
+            --error: #cf6679;
+            --text: #ffffff;
+            --success: #03dac6;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .login-card {
+            background-color: var(--surface);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .lock-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .project-name {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            background: rgba(187, 134, 252, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .alert-box {
+            background-color: rgba(207, 102, 121, 0.15);
+            border: 1px solid var(--error);
+            color: #ffb4b4;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #d7b7fd;
+        }
+
+        /* CONTENEDOR DEL ENLACE OCULTO */
+        #contenedor-enlace {
+            display: none; /* Oculto por defecto */
+            margin-top: 20px;
+            padding: 20px;
+            background-color: rgba(3, 218, 198, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 6px;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .btn-real {
+            display: inline-block;
+            background-color: var(--success);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-real:hover {
+            background-color: #01bfae;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div id="icono-estado" class="lock-icon">🔒</div>
+        <h1 id="titulo-estado">Contenido Encriptado</h1>
+        <div class="project-name">Proyecto: Nuestra_Historia_v1.0</div>
+
+        <div id="bloque-formulario">
+            <div class="alert-box">
+                <strong>⚙️ MEDIDA DE SEGURIDAD ANTI-SOFÁ:</strong><br>
+                Para evitar el colapso del servidor por desconexión nocturna, los archivos multimedia han sido bloqueados bajo un protocolo de <strong>doble factor de autenticación presencial a distancia</strong>.
+            </div>
+
+            <div class="input-group">
+                <label for="code">Introduce el código de desbloqueo nocturno:</label>
+                <input type="text" id="code" placeholder="••••••••" autocomplete="off">
+            </div>
+
+            <button class="btn-submit" onclick="verificarCodigo()">Desbloquear Web</button>
+        </div>
+
+        <div id="contenedor-enlace">
+            <p style="color: var(--success); font-weight: bold; margin-top: 0;">¡ACCESO CONCEDIDO!</p>
+            <p style="font-size: 0.95rem;">El sistema se ha desbloqueado correctamente. Ya puedes acceder a tu regalo:</p>
+            <a href="https://alejandropd05.github.io/NuestraHistoria/" class="btn-real" target="_blank">💝 Entrar a Nuestra Historia</a>
+        </div>
+
+        <p class="footer-note">
+            * ¿No tienes el código? El desarrollador te lo facilitará gratis bit a bit ÚNICAMENTE si inicias la llamada para dormir juntos hoy.
+        </p>
+    </div>
+
+    <script>
+        function verificarCodigo() {
+            // Puedes cambiar "LLAMADA2026" por la contraseña que quieras
+            var codigoCorrecto = "LLAMADA2026";
+            
+            var inputUsuario = document.getElementById('code').value.trim().toUpperCase();
+            
+            if (inputUsuario === "") {
+                alert("❌ ERROR: El campo no puede estar vacío. Llama a tu novio para obtener el primer dígito.");
+            } else if (inputUsuario === codigoCorrecto) {
+                alert("🔓 ¡Código correcto! Desencriptando servidor...");
+                
+                // Ocultamos el formulario anterior
+                document.getElementById('bloque-formulario').style.display = 'none';
+                
+                // Cambiamos el icono y el título de la tarjeta
+                document.getElementById('icono-estado').innerHTML = '🔓';
+                document.getElementById('icono-estado').style.transform = 'scale(1.2)';
+                document.getElementById('titulo-estado').innerHTML = 'Acceso Autorizado';
+                document.getElementById('titulo-estado').style.color = 'var(--success)';
+                
+                // Mostramos el bloque con el enlace a la página real
+                document.getElementById('contenedor-enlace').style.display = 'block';
+            } else {
+                alert("⚠️ CÓDIGO INCORRECTO / ENLACE SATURADO\n\nEl sistema detecta que estás intentando entrar sin haber completado los minutos de llamada reglamentarios de hoy.\n\nPor favor, llama al servicio técnico (tu novio) para autorizar el login.");
+            }
+        }
+    </script>
+
+</body>
+</html>
